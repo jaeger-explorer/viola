@@ -1,0 +1,102 @@
+:root {
+  color-scheme: dark;
+  --ink: #101c19;
+  --paper: #f3ead4;
+  --muted: #d3d5c7;
+  --gold: #d7ba82;
+  font: 100%/1.5 system-ui, sans-serif;
+  background: var(--ink);
+  color: var(--paper);
+}
+* { box-sizing: border-box; }
+body, h1, p, dl, dd, figure { margin: 0; }
+.concert {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: clamp(2.5rem, 6vw, 6rem) clamp(1.25rem, 6vw, 6rem);
+}
+.coast {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #101c19 0%, #101c19e8 40%, #101c19a6 100%),
+    linear-gradient(0deg, #101c19 0%, transparent 65%),
+    url("atlantikkueste.webp") center / cover no-repeat;
+}
+.layout {
+  display: grid;
+  width: min(100%, 73rem);
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .74fr);
+  gap: clamp(2.5rem, 8vw, 8rem);
+  align-items: center;
+}
+.eyebrow, dt {
+  color: var(--gold);
+  font-size: .875rem;
+  font-weight: 650;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.eyebrow { display: flex; align-items: center; gap: .75rem; }
+.eyebrow span { width: 1.75rem; height: 1px; background: currentColor; }
+h1 {
+  margin-block: .4rem .8rem;
+  font: 700 clamp(3.35rem, 8vw, 8.3rem)/.98 Georgia, serif;
+  letter-spacing: -.075em;
+}
+.tour { color: var(--muted); font: italic clamp(1.2rem, 2.4vw, 1.85rem)/1.35 Georgia, serif; }
+.dedication {
+  margin-top: clamp(1.65rem, 3.5vw, 2.8rem);
+  max-width: 34rem;
+  padding-inline-start: clamp(1rem, 2.6vw, 1.65rem);
+  border-inline-start: 1px solid var(--gold);
+}
+.dedication h2 {
+  margin: 0 0 .65rem;
+  color: var(--gold);
+  font: normal clamp(1.4rem, 2.5vw, 1.85rem)/1.2 Georgia, serif;
+}
+.dedication p + p { margin-top: .6rem; }
+.dedication .signature {
+  margin-top: .85rem;
+  font: italic 1.15rem/1.35 Georgia, serif;
+}
+.details {
+  margin-top: clamp(1.65rem, 3vw, 2.75rem);
+  border-top: 1px solid #d7ba8260;
+}
+.details div { padding-block: .95rem 1rem; border-bottom: 1px solid #d7ba8260; }
+dt { margin-bottom: .3rem; }
+dd { font-size: clamp(1.05rem, 2vw, 1.35rem); }
+.time { white-space: nowrap; }
+.address { display: block; color: var(--muted); font-size: 1rem; margin-top: .15rem; }
+.poster { width: min(100%, 26rem); justify-self: center; }
+.poster-link {
+  display: block;
+  padding: .5rem;
+  background: #d7ba8210;
+  border: 1px solid #d7ba827d;
+  box-shadow: 0 1.5rem 4rem #080c09a6;
+}
+.poster img { display: block; width: 100%; height: auto; }
+figcaption { margin-top: .85rem; text-align: center; }
+figcaption a {
+  display: inline-block;
+  padding: .4rem .55rem;
+  font-size: .9rem;
+  color: var(--paper);
+  text-decoration-color: var(--gold);
+  text-underline-offset: .26em;
+}
+a:hover { color: var(--gold); }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+@media (max-width: 760px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; width: min(100%, 33rem); }
+  .coast { background: linear-gradient(180deg, #101c19d4, #101c19 86%), url("atlantikkueste.webp") top center / auto 40rem no-repeat; }
+  h1 { font-size: clamp(3.35rem, 13vw, 6.1rem); }
+}
