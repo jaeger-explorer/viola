@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kingfishr live auf der Kulturinsel Wöhrmühle in Erlangen am 16. Juli 2027 um 19 Uhr. Konzertinfos und Plakat.">
+  <meta name="theme-color" content="#101c19">
+  <title>Kingfishr · Erlangen · 16. Juli 2027</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <audio id="audio" src="music.mp3" autoplay loop preload="none"></audio>
+  <script>
+  const music = document.getElementById("audio");
+  const body = document.body;
+ 
+
+  body.addEventListener("click", async () => {
+    if (!music.paused) {
+      music.pause();
+      return;
+    }
+
+    try {
+      music.volume = 0.5;
+      await music.play();
+    } catch {
+      
+    }
+	
+	 try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else {
+        await document.documentElement.requestFullscreen();
+      }
+    } catch (error) {
+      console.warn("Vollbild konnte nicht aktiviert werden.", error);
+    }
+  });
+</script>
+  <main class="concert">
+    <div class="coast" aria-hidden="true"></div>
+    <div class="layout">
+      <section class="info" aria-labelledby="artist">
+        <p class="eyebrow"><span aria-hidden="true"></span>Open Air in Erlangen</p>
+        <h1 id="artist">Kingfishr</h1>
+        <p class="tour">Weight of the Feather Tour 2027</p>
+        <section class="dedication" aria-labelledby="dedication-title">
+          <h2 id="dedication-title">Frohe Weihnachten, meine liebe Vio!</h2>
+          <p>Wenn ich an unsere zehn Tage in Irland im Herbst denke, merke ich, wie gern ich mich an diese Zeit mit dir erinnere.</p>
+          <p>Zu Weihnachten schenke ich dir einen Abend mit Kingfishr. Ich freue mich darauf, mit dir dort zu stehen und für ein paar Lieder wieder ein bisschen in Irland zu sein.</p>
+          <p class="signature">Ich liebe dich. Dein Lukas</p>
+        </section>
+        <dl class="details">
+          <div>
+            <dt>Termin</dt>
+            <dd><time datetime="2027-07-16T19:00:00+02:00">Freitag, 16. Juli 2027 <span class="time">· 19 Uhr</span></time></dd>
+          </div>
+          <div>
+            <dt>Spielort</dt>
+            <dd>Kulturinsel Wöhrmühle <span class="address">Wöhrmühle 6, 91054 Erlangen</span></dd>
+          </div>
+        </dl>
+      </section>
+      <figure class="poster">
+        <a class="poster-link" href="kingfishr-plakat.webp" aria-label="Konzertplakat in Originalgröße öffnen">
+          <img src="kingfishr-plakat.webp" width="1024" height="1536" alt="Konzertplakat mit drei Musikern und einer Familie am irischen Küstenpfad. Über der Brandung schwebt eine Feder.">
+        </a>
+        <figcaption><a href="kingfishr-plakat.webp" download="Kingfishr-Erlangen-2027.webp">Plakat herunterladen</a></figcaption>
+      </figure>
+    </div>
+  </main>
+</body>
+</html>
